@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>RingLight</title>
+  <defs>
+    <path id="tile" d="M 386 100 H 638 C 736 100 785 100 838 138 C 861 154 879 173 893 197 C 924 248 924 294 924 386 V 638 C 924 736 924 785 886 838 C 870 861 851 879 827 893 C 776 924 730 924 638 924 H 386 C 288 924 239 924 186 886 C 163 870 145 851 131 827 C 100 776 100 730 100 638 V 386 C 100 288 100 239 138 186 C 154 163 173 145 197 131 C 248 100 294 100 386 100 Z"/>
+    <clipPath id="clip"><use xlink:href="#tile"/></clipPath>
+    <linearGradient id="shell" x1=".22" x2=".78" y1="0" y2="1">
+      <stop stop-color="#393a43"/><stop offset=".22" stop-color="#20232e"/><stop offset=".7" stop-color="#0d0d14"/><stop offset="1" stop-color="#171823"/>
+    </linearGradient>
+    <linearGradient id="lip" x1="0" x2=".17" y1="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".68"/><stop offset=".09" stop-color="#fff" stop-opacity=".24"/><stop offset=".48" stop-color="#c7d1ff" stop-opacity=".06"/><stop offset="1" stop-color="#d7ecff" stop-opacity=".23"/>
+    </linearGradient>
+    <radialGradient id="well">
+      <stop stop-color="#07070d"/><stop offset=".58" stop-color="#10111a"/><stop offset=".77" stop-color="#070912"/><stop offset=".92" stop-color="#05060d"/><stop offset="1" stop-color="#03050b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dawn" gradientUnits="userSpaceOnUse" x1="289" y1="430" x2="500" y2="782">
+      <stop stop-color="#fff5b1"/><stop offset=".36" stop-color="#ffb346"/><stop offset=".74" stop-color="#ff7139"/><stop offset="1" stop-color="#ff637a"/>
+    </linearGradient>
+    <linearGradient id="noon" gradientUnits="userSpaceOnUse" x1="308" y1="300" x2="712" y2="320">
+      <stop stop-color="#ffdb97"/><stop offset=".28" stop-color="#fffaf0"/><stop offset=".58" stop-color="#fff"/><stop offset=".86" stop-color="#d3fdff"/><stop offset="1" stop-color="#85ddff"/>
+    </linearGradient>
+    <linearGradient id="dusk" gradientUnits="userSpaceOnUse" x1="773" y1="425" x2="543" y2="765">
+      <stop stop-color="#6cffff"/><stop offset=".35" stop-color="#25d9ff"/><stop offset=".69" stop-color="#3991ff"/><stop offset="1" stop-color="#9968ff"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#fff"/><stop offset=".64" stop-color="#ffebb0"/><stop offset="1" stop-color="#ffb496"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="1" y1="0" x2=".75" y2="1">
+      <stop stop-color="#e9ffff"/><stop offset=".4" stop-color="#affaff"/><stop offset="1" stop-color="#a7b9ff"/>
+    </linearGradient>
+    <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.6"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="glow" x="-.6" y="-.6" width="2.2" height="2.2"><feGaussianBlur stdDeviation="70"/></filter>
+    <filter id="halo" x="-.5" y="-.5" width="2" height="2"><feGaussianBlur stdDeviation="23"/></filter>
+    <filter id="frost" x="-.5" y="-.5" width="2" height="2"><feGaussianBlur stdDeviation="5"/></filter>
+    <path id="top" d="M337.2 349 A239 239 0 0 1 686.8 349"/>
+    <path id="warm" d="M458.2 744.9 A239 239 0 0 1 283.45 442.1"/>
+    <path id="cool" d="M740.55 442.1 A239 239 0 0 1 565.8 744.9"/>
+    <g id="lamps" fill="none" stroke-linecap="round">
+      <use xlink:href="#top" stroke="url(#noon)"/>
+      <use xlink:href="#warm" stroke="url(#dawn)"/>
+      <use xlink:href="#cool" stroke="url(#dusk)"/>
+    </g>
+    <g id="cores" fill="none" stroke-linecap="round">
+      <use xlink:href="#top" stroke="white"/>
+      <use xlink:href="#warm" stroke="url(#sun)"/>
+      <use xlink:href="#cool" stroke="url(#ice)"/>
+    </g>
+  </defs>
+  <use xlink:href="#tile" transform="translate(0 14)" fill="black" opacity=".38" filter="url(#shadow)"/>
+  <g clip-path="url(#clip)">
+    <use xlink:href="#tile" fill="url(#shell)"/>
+    <circle cx="512" cy="516" r="362" fill="url(#well)"/>
+    <use xlink:href="#lamps" stroke-width="123" opacity=".78" filter="url(#glow)"/>
+    <g fill="none" stroke="#03040c" stroke-width="101" stroke-linecap="round" transform="translate(0 9)" opacity=".72" filter="url(#shadow)">
+      <use xlink:href="#top"/><use xlink:href="#warm"/><use xlink:href="#cool"/>
+    </g>
+    <use xlink:href="#lamps" stroke-width="89" opacity=".95" filter="url(#halo)"/>
+    <use xlink:href="#lamps" stroke-width="86"/>
+    <use xlink:href="#cores" stroke-width="81" opacity=".68" transform="translate(0 -2)"/>
+    <use xlink:href="#lamps" stroke-width="78"/>
+    <use xlink:href="#cores" stroke-width="65" filter="url(#frost)"/>
+    <use xlink:href="#cores" stroke-width="45" opacity=".93"/>
+    <use xlink:href="#tile" fill="none" stroke="url(#lip)" stroke-width="7"/>
+  </g>
+</svg>

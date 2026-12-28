@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">
+  <title>RingLight</title>
+  <path fill="none" stroke="#000" stroke-width="2.45" stroke-linecap="round" d="M4.56 4.24a6.51 6.51 0 0 1 8.88 0M15.34 7.54a6.51 6.51 0 0 1-4.44 7.69M7.1 15.23a6.51 6.51 0 0 1-4.44-7.69"/>
+  <circle cx="9" cy="9" r="2.45" fill="#000"/>
+</svg>
