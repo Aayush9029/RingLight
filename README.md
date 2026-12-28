@@ -17,18 +17,24 @@ Click RingLight in the menu bar.
 | Control | What it does |
 |---------|--------------|
 | Ring Light | Turns the light on or off |
-| Display | Lights all displays or only one. Shown when you have more than one display. |
+| Display | Choose one display, several displays, or all of them. |
 | Brightness | Goes above normal white on HDR and XDR displays |
 | Warmth | 7000 K (cool) to 2800 K (warm) |
 | Size | The width of the ring |
 
 - The light is below the menu bar and behind the Dock. Clicks go through it.
-- RingLight remembers your settings. If the display you chose is disconnected, the light waits for it.
+- RingLight remembers your settings. If a selected display disconnects, the others stay lit. The light returns when the display reconnects.
 - RingLight does not use the camera or the microphone.
+
+## Choose displays
+
+Open **Display** and check the screens you want to light. Select **All Displays** or clear the last checkmark to include every screen. Click the chevron to return to the controls.
+
+<img src="resources/displays.png" alt="RingLight’s Displays panel with Studio Display and Portrait Display selected and Projector unchecked" width="320"/>
 
 ## Requirements
 
-macOS 14 or later. The controls use Liquid Glass on macOS 26 and later, and the system materials on macOS 14 and 15.
+macOS 14 or later on Intel or Apple silicon. The controls use Liquid Glass on macOS 26 and later, and the system materials on macOS 14 and 15.
 
 ## Build
 

@@ -36,7 +36,7 @@ struct LightModelTests {
     @Test func theLightWaitsForItsDisplay() {
         let model = model([display, second])
         #expect(model.offersDisplayChoice)
-        model.settings.target = .one(id: "TWO", name: "Two")
+        model.settings.toggle(second)
         model.settings.isOn = true
         #expect(model.litDisplays == [second])
         model.displays = [display]
@@ -48,5 +48,41 @@ struct LightModelTests {
 
     @Test func oneDisplayNeedsNoChoice() {
         #expect(!model([display]).offersDisplayChoice)
+    }
+
+    @Test func individualChoicesDoNotLightAnUnselectedDisplay() {
+        let third = Display(id: "THREE", directID: 3, name: "Three")
+        let store = LightSettingsStore(defaults: MemoryDefaults())
+        let all = [display, second, third]
+        let model = LightModel(displays: all, store: store)
+        model.settings.toggle(display)
+        model.settings.toggle(third)
+        #expect(model.litDisplays.isEmpty)
+        model.settings.isOn = true
+        #expect(model.litDisplays == [display, third])
+        model.displays = [display, second]
+        #expect(model.litDisplays == [display])
+        #expect(model.disconnectedIDs == [third.id])
+
+        let reconnected = Display(id: third.id, directID: 42, name: third.name)
+        let restored = LightModel(displays: [second, reconnected, display], store: store)
+        #expect(restored.litDisplays == [reconnected, display])
+        restored.settings.toggle(display)
+        #expect(restored.litDisplays == [reconnected])
+        restored.settings.toggle(reconnected)
+        #expect(restored.settings.selectedDisplays.isEmpty)
+        #expect(restored.litDisplays == restored.displays)
+        #expect(store.load(displays: all).targets(in: all) == all)
+    }
+
+    @Test func explicitlyChoosingAllCurrentDisplaysDoesNotSelectANewOne() {
+        let model = model([display, second])
+        model.settings.toggle(display)
+        model.settings.toggle(second)
+        model.settings.isOn = true
+        model.displays.append(Display(id: "THREE", directID: 3, name: "Three"))
+        #expect(model.litDisplays == [display, second])
+        model.settings.selectedDisplays.removeAll()
+        #expect(model.litDisplays == model.displays)
     }
 }

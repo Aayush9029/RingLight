@@ -5,16 +5,13 @@ struct LightSettings: Equatable {
     static let temperatureRange = 2800.0...7000.0
     static let widthRange = 40.0...400.0
 
-    enum Target: Equatable {
-        case all
-        case one(id: String, name: String)
-    }
-
     var isOn = false
     var brightness = 0.85
     var temperature = 5200.0
     var width = 160.0
-    var target = Target.all
+
+    /// Empty follows all screens. Explicit selections survive disconnects, keyed by display UUID.
+    var selectedDisplays: [String: String] = [:]
 
     /// 0 is the coolest light and 1 is the warmest.
     var warmth: Double {
@@ -29,9 +26,12 @@ struct LightSettings: Equatable {
     }
 
     func targets(in displays: [Display]) -> [Display] {
-        switch target {
-        case .all: displays
-        case let .one(id, _): displays.filter { $0.id == id }
+        selectedDisplays.isEmpty ? displays : displays.filter { selectedDisplays[$0.id] != nil }
+    }
+
+    mutating func toggle(_ display: Display) {
+        if selectedDisplays.removeValue(forKey: display.id) == nil {
+            selectedDisplays[display.id] = display.name
         }
     }
 }

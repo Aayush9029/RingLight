@@ -30,10 +30,20 @@ extension NSScreen {
     /// The part of the display below the menu bar and the camera housing.
     var lightFrame: CGRect {
         let hidesMenuBar = UserDefaults.standard.bool(forKey: "_HIHideMenuBar")
-        // `visibleFrame` leaves out the menu bar of a display that is not active, so ask for its height too.
-        let menuBar = hidesMenuBar ? 0 : max(frame.maxY - visibleFrame.maxY, NSStatusBar.system.thickness)
+        return Display.lightFrame(
+            frame: frame, visibleFrame: visibleFrame, safeTop: safeAreaInsets.top,
+            menuBarHeight: hidesMenuBar ? 0 : NSStatusBar.system.thickness
+        )
+    }
+}
+
+extension Display {
+    static func lightFrame(frame: CGRect, visibleFrame: CGRect, safeTop: CGFloat, menuBarHeight: CGFloat) -> CGRect {
+        // An inactive screen may report no menu bar inset. Prefer its own measurement when available.
+        let inset = frame.maxY - visibleFrame.maxY
+        let menuBar = menuBarHeight > 0 && inset > 0 ? inset : menuBarHeight
         var area = frame
-        area.size.height -= max(menuBar, safeAreaInsets.top)
+        area.size.height -= max(menuBar, safeTop)
         return area
     }
 }

@@ -7,7 +7,7 @@ struct DisplayTile: View {
     var body: some View {
         Button(action: open) {
             TileLabel(title: "Display", detail: detail) {
-                Image(systemName: model.settings.target == .all ? "display.2" : "display")
+                Image(systemName: model.settings.selectedDisplays.count == 1 ? "display" : "display.2")
                     .font(.system(size: 14, weight: .medium))
             }
         }
@@ -16,7 +16,12 @@ struct DisplayTile: View {
     }
 
     private var detail: Text {
-        guard case let .one(_, name) = model.settings.target else { return Text("All") }
-        return model.settings.targets(in: model.displays).isEmpty ? Text("Not Connected") : Text(verbatim: name)
+        let count = model.settings.selectedDisplays.count
+        guard count > 0 else { return Text("All") }
+        let connected = model.settings.targets(in: model.displays)
+        guard let first = connected.first else { return Text("Not Connected") }
+        if count == 1 { return Text(verbatim: first.name) }
+        if connected.count < count { return Text("\(connected.count) of \(count) connected") }
+        return Text("\(count) selected")
     }
 }

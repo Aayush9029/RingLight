@@ -24,9 +24,13 @@ final class LightModel {
         settings.isOn ? settings.targets(in: displays) : []
     }
 
-    /// One display needs no choice, unless the light belongs to a display that is not here.
     var offersDisplayChoice: Bool {
-        displays.count > 1 || settings.targets(in: displays).isEmpty
+        displays.count > 1 || !settings.selectedDisplays.isEmpty
+    }
+
+    var disconnectedIDs: [String] {
+        let connected = Set(displays.map(\.id))
+        return settings.selectedDisplays.keys.filter { !connected.contains($0) }.sorted()
     }
 
     /// Moving a slider turns the light on, so each control always has a visible result.

@@ -21,6 +21,8 @@ struct ControlsView: View {
             }
             .frame(width: ControlMetrics.gridWidth)
         }
+        // Reusing the glass container leaves the old hit regions over the returning controls.
+        .id(isChoosingDisplay)
         .frame(height: ControlMetrics.unit * 4 + ControlMetrics.gap * 4 + 28, alignment: .top)
         .padding(.top, ControlMetrics.topMargin)
         .padding([.horizontal, .bottom], ControlMetrics.sideMargin)

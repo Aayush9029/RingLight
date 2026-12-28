@@ -7,6 +7,7 @@ struct LightSettingsStore {
         static let brightness = "ringLight:intensity"
         static let temperature = "ringLight:temperature"
         static let width = "ringLight:width"
+        static let selectedDisplays = "ringLight:selectedDisplays"
         static let displayID = "ringLight:displayUUID"
         static let displayName = "ringLight:displayName"
         static let legacyDisplayID = "ringLight:selectedDisplayID"
@@ -20,10 +21,12 @@ struct LightSettingsStore {
         settings.brightness = number(Key.brightness, in: LightSettings.brightnessRange) ?? settings.brightness
         settings.temperature = number(Key.temperature, in: LightSettings.temperatureRange) ?? settings.temperature
         settings.width = number(Key.width, in: LightSettings.widthRange) ?? settings.width
-        if let id = defaults.string(forKey: Key.displayID) {
-            settings.target = .one(id: id, name: defaults.string(forKey: Key.displayName) ?? "")
+        if let saved = defaults.object(forKey: Key.selectedDisplays) as? [String: String] {
+            settings.selectedDisplays = saved.filter { !$0.key.isEmpty }
+        } else if let id = defaults.string(forKey: Key.displayID), !id.isEmpty {
+            settings.selectedDisplays[id] = defaults.string(forKey: Key.displayName) ?? ""
         } else if let display = displays.first(where: { Int($0.directID) == defaults.integer(forKey: Key.legacyDisplayID) }) {
-            settings.target = .one(id: display.id, name: display.name)
+            settings.selectedDisplays[display.id] = display.name
         }
         return settings
     }
@@ -34,14 +37,9 @@ struct LightSettingsStore {
         defaults.set(settings.temperature, forKey: Key.temperature)
         defaults.set(settings.width, forKey: Key.width)
         defaults.removeObject(forKey: Key.legacyDisplayID)
-        switch settings.target {
-        case .all:
-            defaults.removeObject(forKey: Key.displayID)
-            defaults.removeObject(forKey: Key.displayName)
-        case let .one(id, name):
-            defaults.set(id, forKey: Key.displayID)
-            defaults.set(name, forKey: Key.displayName)
-        }
+        defaults.removeObject(forKey: Key.displayID)
+        defaults.removeObject(forKey: Key.displayName)
+        defaults.set(settings.selectedDisplays, forKey: Key.selectedDisplays)
     }
 
     private func number(_ key: String, in range: ClosedRange<Double>) -> Double? {
