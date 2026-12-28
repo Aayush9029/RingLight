@@ -6,10 +6,7 @@ struct LightSettingsTests {
     private let right = Display(id: "RIGHT", directID: 7, name: "Right")
 
     private func store() -> LightSettingsStore {
-        let name = "RingLightTests.\(UUID().uuidString)"
-        let defaults = UserDefaults(suiteName: name)!
-        defaults.removePersistentDomain(forName: name)
-        return LightSettingsStore(defaults: defaults)
+        LightSettingsStore(defaults: MemoryDefaults())
     }
 
     @Test func warmthRunsFromCoolToWarm() {

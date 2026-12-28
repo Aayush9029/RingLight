@@ -6,8 +6,7 @@ struct LightModelTests {
     private let second = Display(id: "TWO", directID: 2, name: "Two")
 
     private func model(_ displays: [Display]) -> LightModel {
-        let name = "RingLightTests.\(UUID().uuidString)"
-        return LightModel(displays: displays, store: LightSettingsStore(defaults: UserDefaults(suiteName: name)!))
+        LightModel(displays: displays, store: LightSettingsStore(defaults: MemoryDefaults()))
     }
 
     @Test func everyControlReachesTheLight() {
